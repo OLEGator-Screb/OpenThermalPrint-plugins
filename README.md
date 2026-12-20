@@ -46,7 +46,15 @@ official/my_plugin/meta.json           # required: name, description, author, mi
 
 ## Adding or updating an entry
 
-1. Create `<tier>/<id>/` and put the artifact there (never overwrite a published version;
+The easiest way is the
+[Submit a plugin](https://github.com/OLEGator-Screb/OpenThermalPrint-plugins/issues/new?template=submit-plugin.yml)
+issue form. Fill in the metadata and attach the `.zip` protocol pack or `.apk` plugin (plus an
+optional preview). A maintainer reviews the submission and publishes it through a pull
+request. Please never attach keystores, private keys or passwords.
+
+Prefer to open the pull request yourself? Create `<tier>/<id>/` and follow these steps:
+
+1. Put the artifact in `<tier>/<id>/` (never overwrite a published version;
    bump the version and add a new file).
 2. For APK plugins write `meta.json` (it is catalog display metadata; version, package name
    and signer fingerprint are read from the APK itself).

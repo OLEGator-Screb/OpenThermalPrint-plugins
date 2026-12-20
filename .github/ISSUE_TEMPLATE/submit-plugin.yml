@@ -1,0 +1,108 @@
+name: Submit a plugin
+description: Propose a new protocol pack or APK plugin for the OpenThermalPrint plugin catalog
+title: "[Plugin] "
+labels:
+  - plugin-submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing a plugin! Your work helps OpenThermalPrint support more printers and workflows. This form opens a structured issue with everything needed for review. A maintainer will check the artifact and add it to the plugin catalog through a pull request.
+  - type: input
+    id: plugin_id
+    attributes:
+      label: Plugin ID
+      description: Short lowercase ASCII identifier using letters, digits and underscores. It must be unique in the catalog.
+      placeholder: my_printer_pack
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Display name
+      description: Name shown in the plugin catalog.
+      placeholder: My printer protocol pack
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Plugin kind
+      description: Protocol packs are data-only ZIP files. APK plugins are separate Android apps that provide printer drivers.
+      options:
+        - Protocol pack (.zip)
+        - APK plugin (.apk)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Version of the artifact, for example 1.0.0 or 1.0.0-test.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      description: Name or GitHub nickname to credit in the catalog.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What the plugin does, which printers it supports and how it is configured.
+      placeholder: Adds a protocol pack for printer model … with 48 mm paper support.
+    validations:
+      required: true
+  - type: input
+    id: min_app_version
+    attributes:
+      label: Minimum app version
+      description: Leave as 1.0.2 unless the plugin needs a newer app feature.
+      placeholder: 1.0.2
+    validations:
+      required: false
+  - type: input
+    id: package_name
+    attributes:
+      label: APK package name (APK plugins only)
+      description: For example app.openthermalprint.myplugin. Leave empty for protocol packs.
+      placeholder: app.openthermalprint.myplugin
+    validations:
+      required: false
+  - type: input
+    id: signer_sha256
+    attributes:
+      label: APK signing certificate SHA-256 (APK plugins only)
+      description: SHA-256 of the certificate that signs the APK, as printed by apksigner verify --print-certs. Each APK plugin is pinned to its author's certificate.
+      placeholder: 64 lowercase hex characters
+    validations:
+      required: false
+  - type: textarea
+    id: artifact
+    attributes:
+      label: Plugin artifact
+      description: Drag and drop the .zip protocol pack or .apk plugin file into this field as an attachment. Do not paste signing keys or keystore passwords.
+    validations:
+      required: true
+  - type: textarea
+    id: preview
+    attributes:
+      label: Preview image
+      description: Optional PNG preview shown in the catalog card.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I created this plugin or have permission to share it in the OpenThermalPrint plugin catalog.
+          required: true
+        - label: This submission contains no private keys, keystore files, passwords or other secrets.
+          required: true
+        - label: I understand that community entries are reviewed by a maintainer and may be changed or declined.
+          required: true

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Plugin format and manual pull request
+    url: https://github.com/OLEGator-Screb/OpenThermalPrint-plugins#adding-or-updating-an-entry
+    about: Read the artifact and index format if you prefer to open a pull request directly.
