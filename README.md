@@ -48,7 +48,8 @@ official/my_plugin/meta.json           # required: name, description, author, mi
 
 The easiest way is the
 [Submit a plugin](https://github.com/OLEGator-Screb/OpenThermalPrint-plugins/issues/new?template=submit-plugin.yml)
-issue form. Fill in the metadata and attach the `.zip` protocol pack or `.apk` plugin (plus an
+issue form, also linked from the **Propose a plugin** button on the **Plugins** tab in the
+app. Fill in the metadata and attach the `.zip` protocol pack or `.apk` plugin (plus an
 optional preview). A maintainer reviews the submission and publishes it through a pull
 request. Please never attach keystores, private keys or passwords.
 
@@ -86,10 +87,14 @@ Protocol packs and labels are data only and cannot run code.
 python3 -m http.server 8000 --bind 0.0.0.0
 ```
 
-Debug builds default to `http://10.0.2.2:8000/` (Android emulator → host). On a phone use
-the computer's LAN address, or `adb reverse tcp:8000 tcp:8000` and
-`http://127.0.0.1:8000/`. The URLs are editable in the app: **Plugins → Plugin catalog →
-gear icon**.
+The app uses this repository's raw GitHub URL as its default plugin catalog source:
+`https://raw.githubusercontent.com/OLEGator-Screb/OpenThermalPrint-plugins/main/`.
+Both debug and release builds can combine several plugin sources, edited in
+**Settings → Catalog sources → Plugins catalog sources**. To test local changes, add
+`http://10.0.2.2:8000/` (Android emulator → host), the computer's LAN address on a
+phone, or `http://127.0.0.1:8000/` with `adb reverse tcp:8000 tcp:8000` as an additional
+source. Debug builds allow cleartext HTTP; release builds require HTTPS. Sources are
+merged in order, so the first source wins duplicate plugin ids.
 
 ## Index format (schema 1)
 
