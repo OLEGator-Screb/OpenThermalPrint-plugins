@@ -107,6 +107,26 @@ def read_meta(entry_dir: Path) -> dict:
     return meta
 
 
+def add_preview(item: dict, entry_dir: Path) -> None:
+    """Adds the optional relative preview image path from meta.json (default preview.png)."""
+    meta_path = entry_dir / "meta.json"
+    meta = read_meta(entry_dir) if meta_path.is_file() else {}
+    preview = str(meta.get("preview", "")).strip()
+    if not preview:
+        default = entry_dir / "preview.png"
+        if default.is_file():
+            item["preview"] = default.relative_to(ROOT).as_posix()
+        return
+    preview_path = (ROOT / preview).resolve()
+    try:
+        preview_path.relative_to(ROOT.resolve())
+    except ValueError:
+        sys.exit(f"{entry_dir}: preview '{preview}' must stay inside the repository")
+    if not preview_path.is_file():
+        sys.exit(f"{entry_dir}: preview '{preview}' does not exist")
+    item["preview"] = preview_path.relative_to(ROOT).as_posix()
+
+
 def pack_item(entry_dir: Path, archive: Path, rel_url: str) -> dict:
     try:
         with zipfile.ZipFile(archive) as zf:
@@ -186,6 +206,7 @@ def collect_tier(tier: str, aapt2: str | None, apksigner: str | None) -> list[di
             if aapt2 is None or apksigner is None:
                 sys.exit("aapt2 and apksigner are required while APK plugins are present")
             item = apk_item(entry_dir, artifact, rel_url, aapt2, apksigner)
+        add_preview(item, entry_dir)
         if item["id"] in seen:
             sys.exit(f"{tier}: duplicate entry id '{item['id']}'")
         seen.add(item["id"])

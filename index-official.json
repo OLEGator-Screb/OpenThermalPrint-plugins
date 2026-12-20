@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "tier": "official",
-  "generatedAt": "2026-12-20T07:50:42Z",
+  "generatedAt": "2026-12-20T08:38:38Z",
   "items": [
     {
       "id": "flashtoy_ypl",
@@ -16,7 +16,8 @@
       "size": 832282,
       "sha256": "52ecbb8eada8659a9cc4f86a984766d81c8ec9b8b10c5ad9ecf730b28742a8c5",
       "url": "official/flashtoy_ypl/flashtoy_ypl-1.0.0-test.apk",
-      "signerSha256": "fbdbc0d2e3f026db561f1322a86c97459096f368a80ecaf71a3e11dbed677482"
+      "signerSha256": "fbdbc0d2e3f026db561f1322a86c97459096f368a80ecaf71a3e11dbed677482",
+      "preview": "official/flashtoy_ypl/preview.png"
     }
   ]
 }
