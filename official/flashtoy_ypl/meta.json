@@ -1,0 +1,7 @@
+{
+  "name": "FlashToy YPL test plugin",
+  "author": "OpenThermalPrint",
+  "description": "Test APK plugin with the YPL (FlashToy/YPL) encoder for FlashToy F2 3211-class printers. Debug-signed test build; requires hardware verification.",
+  "sdkVersion": 1,
+  "minAppVersion": "1.0.2"
+}
